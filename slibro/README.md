@@ -54,3 +54,8 @@ python manage.py test apps.core
 - Configure `DATABASE_URL` for PostgreSQL.
 - Run `python manage.py collectstatic --noinput` (served via WhiteNoise).
 - Run with Gunicorn: `gunicorn config.wsgi:application`.
+
+## Team & Contributors (DIU Capstone Batch 44 I2)
+- **Tanvir Ahmmed** (`251-35-446`) — Full-Stack Architecture, Django REST APIs, Neon PostgreSQL Integration & Render Deployment
+- **Araf Chowdhury Suaze** (`251-35-434`) — Frontend UI/UX, Catalog & Circulation Workflows, LibroAI Integration
+- **MD. Maruf** (`251-35-471`) — Authentication, Role-Based Access Control, Testing & Documentation
