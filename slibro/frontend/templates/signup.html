@@ -6,35 +6,41 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Student Sign Up — S-liBro | DIU Smart Library</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config = { darkMode: 'class' };</script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         .focus-ring:focus { outline: none; box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.25); border-color: #FF6B00; }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between">
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen flex flex-col justify-between transition-colors">
     <!-- Top Bar -->
-    <header class="bg-white border-b border-slate-200 px-4 sm:px-8 py-3.5 flex items-center justify-between">
+    <header class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 sm:px-8 py-3.5 flex items-center justify-between">
         <a href="/" class="flex items-center gap-2.5">
             <span class="w-9 h-9 rounded-xl bg-[#0B2259] text-white flex items-center justify-center shadow-sm">
                 <i class="fa-solid fa-book-open text-sm"></i>
             </span>
             <div>
-                <span class="font-extrabold text-slate-900 text-base tracking-tight">S-liBro</span>
+                <span class="font-extrabold text-slate-900 dark:text-white text-base tracking-tight">S-liBro</span>
                 <span class="ml-1 px-1.5 py-0.5 rounded bg-orange-100 text-[#FF6B00] text-[10px] font-extrabold">DIU</span>
             </div>
         </a>
-        <a href="/" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
-            ← Back to Home
-        </a>
+        <div class="flex items-center gap-2">
+            <button type="button" id="themeToggleBtn" onclick="toggleTheme()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold transition cursor-pointer">
+                🌙 Dark
+            </button>
+            <a href="/" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold transition">
+                ← Back to Home
+            </a>
+        </div>
     </header>
 
     <!-- Main Sign Up Card -->
     <main class="flex-1 flex items-center justify-center px-4 py-8">
-        <div class="w-full max-w-lg bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-xl space-y-5">
+        <div class="w-full max-w-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl space-y-5">
             <div>
                 <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#FF6B00]">STUDENT REGISTRATION</span>
-                <h1 class="text-2xl font-extrabold text-slate-900 mt-0.5">Create your S-liBro Account</h1>
-                <p class="text-xs text-slate-500 mt-1">Register as a DIU student to browse, borrow, and track library books.</p>
+                <h1 class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">Create your S-liBro Account</h1>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Register as a DIU student to browse, borrow, and track library books.</p>
             </div>
 
             <div id="signupAlert" class="hidden p-3 rounded-xl text-xs font-semibold"></div>
@@ -105,6 +111,18 @@
     </main>
 
     <script>
+        function applyTheme(isDark) {
+            document.documentElement.classList.toggle('dark', isDark);
+            const btn = document.getElementById('themeToggleBtn');
+            if (btn) btn.textContent = isDark ? '☀️ Light' : '🌙 Dark';
+        }
+        function toggleTheme() {
+            const isDark = !document.documentElement.classList.contains('dark');
+            localStorage.setItem('slibro_dark', isDark ? '1' : '0');
+            applyTheme(isDark);
+        }
+        applyTheme(localStorage.getItem('slibro_dark') === '1');
+
         function getCookie(name) {
             const match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
             return match ? decodeURIComponent(match[2]) : '';
