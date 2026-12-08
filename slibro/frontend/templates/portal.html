@@ -2422,11 +2422,13 @@
                     <div class="group bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-card hover:shadow-card-hover transition p-4 flex flex-col justify-between">
                         <div>
                             <div class="bg-slate-50 dark:bg-slate-800/70 rounded-xl p-5 flex items-center justify-center mb-3.5">
-                                <div class="book-cover-3d w-32 h-44 bg-gradient-to-br ${gradient} text-white p-3.5 flex flex-col justify-between">
-                                    <div class="text-[8px] font-extrabold uppercase tracking-wider text-white/75 border-b border-white/20 pb-1 truncate">${escapeHtml(book.courseCode)} · ${escapeHtml(book.category)}</div>
-                                    <div class="font-display font-bold text-[11px] leading-snug line-clamp-4">${escapeHtml(book.title)}</div>
-                                    <div class="text-[9px] text-white/80 truncate border-t border-white/15 pt-1">${escapeHtml(book.author)}</div>
-                                </div>
+                                ${book.cover_image
+                                    ? `<div class="book-cover-3d w-32 h-44 overflow-hidden bg-slate-200 dark:bg-slate-700"><img src="${escapeHtml(book.cover_image)}" alt="${escapeHtml(book.title)} cover" class="w-full h-full object-cover"></div>`
+                                    : `<div class="book-cover-3d w-32 h-44 bg-gradient-to-br ${gradient} text-white p-3.5 flex flex-col justify-between">
+                                        <div class="text-[8px] font-extrabold uppercase tracking-wider text-white/75 border-b border-white/20 pb-1 truncate">${escapeHtml(book.courseCode)} · ${escapeHtml(book.category)}</div>
+                                        <div class="font-display font-bold text-[11px] leading-snug line-clamp-4">${escapeHtml(book.title)}</div>
+                                        <div class="text-[9px] text-white/80 truncate border-t border-white/15 pt-1">${escapeHtml(book.author)}</div>
+                                    </div>`}
                             </div>
                             <h3 class="font-bold text-slate-900 dark:text-white text-xs sm:text-sm leading-snug line-clamp-2">${escapeHtml(book.title)}</h3>
                             <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 truncate">${escapeHtml(book.author)}</p>
