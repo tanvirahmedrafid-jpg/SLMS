@@ -91,18 +91,30 @@ class LoginView(APIView):
     permission_classes = [AllowAny]
 
     def post(self, request):
-        email = (request.data.get('email') or '').lower().strip()
+        identifier = (
+            request.data.get('email')
+            or request.data.get('identifier')
+            or request.data.get('student_id')
+            or ''
+        ).strip()
         password = request.data.get('password') or ''
         expected_role = (request.data.get('role') or '').upper().strip()
         remember_me = bool(request.data.get('remember_me', False))
 
-        if not email or not password:
-            return Response({'error': 'Email and password are required.'}, status=status.HTTP_400_BAD_REQUEST)
+        if not identifier or not password:
+            return Response({'error': 'Email / Student ID and password are required.'}, status=status.HTTP_400_BAD_REQUEST)
 
-        try:
-            user_obj = CustomUser.objects.get(email=email)
-        except CustomUser.DoesNotExist:
-            return Response({'error': 'Invalid email or password.'}, status=status.HTTP_401_UNAUTHORIZED)
+        user_obj = None
+        if '@' in identifier:
+            user_obj = CustomUser.objects.filter(email=identifier.lower()).first()
+        else:
+            from .models import StudentProfile
+            profile = StudentProfile.objects.select_related('user').filter(student_id__iexact=identifier).first()
+            if profile:
+                user_obj = profile.user
+
+        if user_obj is None:
+            return Response({'error': 'Invalid email / Student ID or password.'}, status=status.HTTP_401_UNAUTHORIZED)
 
         if user_obj.is_locked():
             return Response(
@@ -113,7 +125,7 @@ class LoginView(APIView):
         if not user_obj.is_active:
             return Response({'error': 'This account has been deactivated.'}, status=status.HTTP_403_FORBIDDEN)
 
-        user = authenticate(request, email=email, password=password)
+        user = authenticate(request, email=user_obj.email, password=password)
         if user is None:
             user_obj.record_failed_login()
             AuditLog.objects.create(
