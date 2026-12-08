@@ -40,6 +40,14 @@ class NotificationMarkReadView(APIView):
         return Response({'message': 'Marked as read.'})
 
 
+class NotificationClearAllView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request):
+        deleted_count, _ = Notification.objects.filter(user=request.user).delete()
+        return Response({'message': 'All notifications cleared.', 'deleted': deleted_count})
+
+
 class AnnouncementListCreateView(APIView):
     def get_permissions(self):
         if self.request.method == 'GET':

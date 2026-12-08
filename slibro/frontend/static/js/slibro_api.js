@@ -77,6 +77,7 @@ window.getCsrfToken = getCsrfToken;
             }),
         getMyLoans: () => apiFetch('/api/circulation/loans/my/'),
         getNotifications: () => apiFetch('/api/notifications/'),
+        clearNotifications: () => apiFetch('/api/notifications/clear/', { method: 'POST' }),
         askLibroAI: (message) =>
             apiFetch('/api/ai/chat/', {
                 method: 'POST',
