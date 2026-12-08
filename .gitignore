@@ -1,7 +1,10 @@
+.env
+.venv/
 venv/
 **/venv/
 __pycache__/
+*.pyc
 *.py[cod]
+db.sqlite3
 *.sqlite3-journal
-.env
 .DS_Store
