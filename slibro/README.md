@@ -56,6 +56,6 @@ python manage.py test apps.core
 - Run with Gunicorn: `gunicorn config.wsgi:application`.
 
 ## Team & Contributors (DIU Capstone Batch 44 I2)
-- **Tanvir Ahmmed** (`251-35-446`) — UI/UX Design, Full-Stack Architecture, Django REST APIs, Neon PostgreSQL Integration & Render Deployment
+- **Tanvir Ahmmed** (`251-35-446`) — UI/UX Design, Django REST APIs, Neon PostgreSQL Integration & Render Deployment
 - **Araf Chowdhury Suaze** (`251-35-434`) — Resource Collection, Catalog & Circulation Workflows, LibroAI Integration
-- **MD. Maruf** (`251-35-471`) — Authentication, Role-Based Access Control, Testing & Documentation
+- **MD. Maruf** (`251-35-471`) — Full-Stack Architecture, Authentication, Role-Based Access Control, Testing & Documentation
