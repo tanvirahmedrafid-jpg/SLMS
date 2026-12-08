@@ -3,11 +3,12 @@ from django.urls import path, include, re_path
 from django.conf import settings
 from django.conf.urls.static import static
 from django.views.static import serve
-from apps.core.views import portal_home
+from apps.core.views import portal_home, signup_page
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', portal_home, name='portal-home'),
+    path('signup/', signup_page, name='signup-page'),
     path('api/auth/', include('apps.accounts.urls')),
     path('api/', include('apps.catalog.urls')),
     path('api/circulation/', include('apps.circulation.urls')),

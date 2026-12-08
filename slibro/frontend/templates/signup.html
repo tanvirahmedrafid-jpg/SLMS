@@ -1,0 +1,182 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Sign Up — S-liBro | DIU Smart Library</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .focus-ring:focus { outline: none; box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.25); border-color: #FF6B00; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between">
+    <!-- Top Bar -->
+    <header class="bg-white border-b border-slate-200 px-4 sm:px-8 py-3.5 flex items-center justify-between">
+        <a href="/" class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-xl bg-[#0B2259] text-white flex items-center justify-center shadow-sm">
+                <i class="fa-solid fa-book-open text-sm"></i>
+            </span>
+            <div>
+                <span class="font-extrabold text-slate-900 text-base tracking-tight">S-liBro</span>
+                <span class="ml-1 px-1.5 py-0.5 rounded bg-orange-100 text-[#FF6B00] text-[10px] font-extrabold">DIU</span>
+            </div>
+        </a>
+        <a href="/" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+            ← Back to Home
+        </a>
+    </header>
+
+    <!-- Main Sign Up Card -->
+    <main class="flex-1 flex items-center justify-center px-4 py-8">
+        <div class="w-full max-w-lg bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-xl space-y-5">
+            <div>
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#FF6B00]">STUDENT REGISTRATION</span>
+                <h1 class="text-2xl font-extrabold text-slate-900 mt-0.5">Create your S-liBro Account</h1>
+                <p class="text-xs text-slate-500 mt-1">Register as a DIU student to browse, borrow, and track library books.</p>
+            </div>
+
+            <div id="signupAlert" class="hidden p-3 rounded-xl text-xs font-semibold"></div>
+
+            <form id="separateSignUpForm" class="space-y-3.5 text-xs">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="fullName" class="font-bold text-slate-700 block mb-1">Full Name *</label>
+                        <input type="text" id="fullName" required placeholder="e.g., Tanvir Ahmmed" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl focus-ring">
+                    </div>
+                    <div>
+                        <label for="studentId" class="font-bold text-slate-700 block mb-1">Student ID *</label>
+                        <input type="text" id="studentId" required placeholder="e.g., 251-35-440" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl font-mono focus-ring">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="email" class="font-bold text-slate-700 block mb-1">University Email *</label>
+                        <input type="email" id="email" required placeholder="name@diu.edu.bd" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl focus-ring">
+                    </div>
+                    <div>
+                        <label for="phone" class="font-bold text-slate-700 block mb-1">Phone Number *</label>
+                        <input type="tel" id="phone" required placeholder="01XXXXXXXXX" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl focus-ring">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="department" class="font-bold text-slate-700 block mb-1">Department *</label>
+                    <select id="department" required class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl focus-ring cursor-pointer">
+                        <option value="Software Engineering">Software Engineering (SWE)</option>
+                        <option value="Computer Science & Engineering">Computer Science &amp; Engineering (CSE)</option>
+                        <option value="Electrical & Electronic Engineering">Electrical &amp; Electronic Engineering (EEE)</option>
+                        <option value="Business Administration">Business Administration (BBA)</option>
+                        <option value="English">English</option>
+                        <option value="Law">Law</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="password" class="font-bold text-slate-700 block mb-1">Password *</label>
+                        <div class="relative">
+                            <input type="password" id="password" required minlength="8" placeholder="Min 8 characters" class="w-full pl-3.5 pr-12 py-2.5 bg-slate-50 border border-slate-300 rounded-xl focus-ring">
+                            <button type="button" onclick="togglePass('password', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-bold text-slate-500 hover:text-slate-800 cursor-pointer">Show</button>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="confirmPassword" class="font-bold text-slate-700 block mb-1">Confirm Password *</label>
+                        <div class="relative">
+                            <input type="password" id="confirmPassword" required minlength="8" placeholder="Re-enter password" class="w-full pl-3.5 pr-12 py-2.5 bg-slate-50 border border-slate-300 rounded-xl focus-ring">
+                            <button type="button" onclick="togglePass('confirmPassword', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-bold text-slate-500 hover:text-slate-800 cursor-pointer">Show</button>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" id="submitBtn" class="w-full py-3 px-4 rounded-xl bg-[#FF6B00] hover:bg-[#EA580C] text-white font-extrabold text-xs shadow-md transition flex items-center justify-center gap-2 cursor-pointer">
+                    <span>Create Student Account</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </form>
+
+            <p class="text-center text-xs text-slate-500 pt-2 border-t border-slate-100">
+                Already have an account? <a href="/" class="text-[#FF6B00] font-bold hover:underline">Sign In here</a>
+            </p>
+        </div>
+    </main>
+
+    <script>
+        function getCookie(name) {
+            const match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
+            return match ? decodeURIComponent(match[2]) : '';
+        }
+
+        function togglePass(id, btn) {
+            const el = document.getElementById(id);
+            if (el.type === 'password') { el.type = 'text'; btn.textContent = 'Hide'; }
+            else { el.type = 'password'; btn.textContent = 'Show'; }
+        }
+
+        function showAlert(msg, isError) {
+            const box = document.getElementById('signupAlert');
+            box.textContent = msg;
+            box.className = isError
+                ? 'p-3 rounded-xl text-xs font-semibold bg-rose-50 border border-rose-200 text-rose-700'
+                : 'p-3 rounded-xl text-xs font-semibold bg-emerald-50 border border-emerald-200 text-emerald-700';
+            box.classList.remove('hidden');
+        }
+
+        document.getElementById('separateSignUpForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const fullName = document.getElementById('fullName').value.trim();
+            const studentId = document.getElementById('studentId').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const department = document.getElementById('department').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            if (password !== confirmPassword) {
+                showAlert('Password and Confirm Password do not match.', true);
+                return;
+            }
+
+            const btn = document.getElementById('submitBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<span>Creating Account...</span>';
+
+            try {
+                const res = await fetch('/api/auth/register/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': getCookie('csrftoken')
+                    },
+                    credentials: 'same-origin',
+                    body: JSON.stringify({
+                        full_name: fullName,
+                        student_id: studentId,
+                        email: email,
+                        phone: phone,
+                        department: department,
+                        password: password,
+                        confirm_password: confirmPassword
+                    })
+                });
+                const data = await res.json();
+                if (!res.ok) {
+                    const errMsg = data.error || data.detail || Object.values(data).flat().join(' ') || 'Registration failed.';
+                    showAlert(errMsg, true);
+                } else {
+                    showAlert('Account created successfully! Redirecting to Sign In...', false);
+                    setTimeout(() => { window.location.href = '/'; }, 1500);
+                }
+            } catch (err) {
+                showAlert('Network error. Please try again.', true);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<span>Create Student Account</span><i class="fa-solid fa-arrow-right"></i>';
+            }
+        });
+    </script>
+</body>
+</html>
